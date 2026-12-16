@@ -1,4 +1,4 @@
-# SpringBoot的学习（203 篇）
+# SpringBoot的学习（214 篇）
 
 > 本目录为语雀知识库「SpringBoot的学习」的自动同步内容。
 
@@ -124,6 +124,17 @@
 - [五、唯一索引：主键管不了用户名重复](<SpringBoot的学习/stringboot/相关常识/Task13笔记/五、唯一索引：主键管不了用户名重复.md>)
 - [六、接口设计](<SpringBoot的学习/stringboot/相关常识/Task13笔记/六、接口设计.md>)
 - [四、@TableField(select = false) 的两面性](<SpringBoot的学习/stringboot/相关常识/Task13笔记/四、@TableField(select = false) 的两面性.md>)
+- [Task14 笔记](<SpringBoot的学习/stringboot/相关常识/Task14 笔记.md>)
+- [七、HTTP 状态码 B 方案](<SpringBoot的学习/stringboot/相关常识/Task14 笔记/七、HTTP 状态码 B 方案.md>)
+- [三、异常链：从 ERROR 1062 到 DuplicateKeyException](<SpringBoot的学习/stringboot/相关常识/Task14 笔记/三、异常链：从 ERROR 1062 到 DuplicateKeyException.md>)
+- [九、RagLoader：把 embedding 存下来](<SpringBoot的学习/stringboot/相关常识/Task14 笔记/九、RagLoader：把 embedding 存下来.md>)
+- [二、数据库层：主键、唯一索引、聚簇](<SpringBoot的学习/stringboot/相关常识/Task14 笔记/二、数据库层：主键、唯一索引、聚簇.md>)
+- [五、计数器：ThreadLocal](<SpringBoot的学习/stringboot/相关常识/Task14 笔记/五、计数器：ThreadLocal.md>)
+- [八、createTime：两条管道](<SpringBoot的学习/stringboot/相关常识/Task14 笔记/八、createTime：两条管道.md>)
+- [六、AOP 与 Advisor：两种边界](<SpringBoot的学习/stringboot/相关常识/Task14 笔记/六、AOP 与 Advisor：两种边界.md>)
+- [四、AOP：说明书、替身、真身](<SpringBoot的学习/stringboot/相关常识/Task14 笔记/四、AOP：说明书、替身、真身.md>)
+- [学习笔记 · Task14 自测题知识点总结](<SpringBoot的学习/stringboot/相关常识/Task14 笔记/学习笔记 · Task14 自测题知识点总结.md>)
+- [学习笔记 · Task14 自测题（工程加固）](<SpringBoot的学习/stringboot/相关常识/Task14 笔记/学习笔记 · Task14 自测题（工程加固）.md>)
 - [Task6笔记](<SpringBoot的学习/stringboot/相关常识/Task6笔记.md>)
 - [@JsonProperty(WRITE_ONLY) 和 @JsonIgnore 用在密码字段上有什么区别？后者会引发什么故障？](<SpringBoot的学习/stringboot/相关常识/Task6笔记/@JsonProperty(WRITE_ONLY) 和 @JsonIgnore 用在密码字段上有什么区别？后者会引发什么故障？.md>)
 - [Supplier 是什么](<SpringBoot的学习/stringboot/相关常识/Task6笔记/Supplier 是什么.md>)

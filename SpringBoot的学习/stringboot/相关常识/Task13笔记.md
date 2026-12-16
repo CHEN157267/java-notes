@@ -2,22 +2,31 @@
 title: Task13笔记
 url: https://www.yuque.com/ehsuh/pggizs/eu4rlpget9vihgaq
 doc_id: 292985331
-exported_at: 2026-11-25T18:20:15
+exported_at: 2026-12-16T22:42:34
 ---
 
-内容分七节 + 两篇自测题，见下方子文档：
-
+## 内容分七节 + 两篇自测题，见下方子文档：
 一、为什么不能 WHERE password = ?
+
 二、matches() 内部做了什么
+
 三、两种失败必须说同一句话
+
 四、@TableField(select = false) 的两面性
+
 五、唯一索引：主键管不了用户名重复
+
 六、接口设计
+
 七、日志安全
+
+
 
 附：Task13 自测题 / 自测题 · 知识点总结
 
----
+
+
+
 
 ## ①这个 Task 做了什么（速览）
 Task5 存了密码哈希，但**从来没校验过**。这个 Task 补上登录：

@@ -122,6 +122,14 @@
 - 失败节点（非关键，与历史一致）：SpringBoot 的 `stringboot`、`注解`；prompt 的 `常见框架`；Python 的 `封装`；Java 的 `Map`。原因仍待排查。
 - 本机代理 Clash (127.0.0.1:7897) 正常，GitHub 推送成功。
 
+### 2026-11-25 18:28 (GMT+8)
+- 退出码：**0（同步成功）**
+- 结果：新增 0、更新 1、跳过 764、空壳 0、失败 5、非文档 0；索引维持 773 篇；git 提交 `5f9f3ac`（3 files changed, 33 insertions, 1 deletion）并推送成功。
+- 失败节点（非关键，与历史一致）：SpringBoot 的 `stringboot`、`注解`；prompt 的 `常见框架`；Python 的 `封装`；Java 的 `Map`。原因仍待排查。
+- 本机代理 Clash (127.0.0.1:7897) 正常，GitHub 推送成功。
+- ⚠️ 注意：本次提交把工作区记忆日志 `.workbuddy/memory/2026-11-25.md` 一并推到了**公开仓库**（create mode）。此前 09-18 也有运行日志误入仓库的先例。建议后续把 `.workbuddy/memory/` 加入 `.gitignore` 或让同步脚本排除该目录，避免私人记忆内容泄露到公开仓库。距上次同步仅 8 分钟，语雀侧无新增。
+- ⚠️ **事后回退（18:36）**：小陈反馈 Task13 笔记里新增的内容尚未准备好公开，要求撤回。已将 `SpringBoot的学习/stringboot/相关常识/Task13笔记.md` 回退到 `d885cb6` 版本（撤销 22 行新增大纲），提交 `7bc884a` 并推送成功。**注意：git 历史里仍留存 `5f9f3ac` 的原文**，若要彻底抹除需 rewrite history + force push（未经小陈同意未做）。另：目录名是「相关常识」不是「常见错误」，此前多次误读，git 传中文路径需用 Python subprocess 而非 Git Bash 直接传参。
+
 ## 退出码约定
 - 0 = 成功（可能无变更跳过提交）
 - 2 = 语雀登录态失效（需重扫 C:\Users\ASUS\.yuque\cookies.json）
