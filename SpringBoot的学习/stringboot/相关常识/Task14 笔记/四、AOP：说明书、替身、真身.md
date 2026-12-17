@@ -1,11 +1,11 @@
 ---
-title: 四、AOP：说明书、替身、真身
+title: 三、AOP：说明书、替身、真身
 url: https://www.yuque.com/ehsuh/pggizs/nx4l7yk1ag377aez
 doc_id: 295237573
-exported_at: 2026-12-16T22:42:30
+exported_at: 2026-12-17T16:21:08
 ---
 
-### 4.1 三个角色，别混
+### 3.1 三个角色，别混
 | 角色 | 是谁 | 存在时间 |
 | --- | --- | --- |
 | **真身** | `UserTools`（你写的类） | 编译期就有 |
@@ -19,7 +19,7 @@ exported_at: 2026-12-16T22:42:30
 
 （反证：如果它也被代理，会拦自己 → 无限递归。）
 
-### 4.2 替身是怎么造出来的
+### 3.2 替身是怎么造出来的
 Spring 用 **CGLIB**（Code Generation Library，第三方字节码生成库）在运行时**生成一个子类**：
 
 ```plain
@@ -46,7 +46,7 @@ CGLIB 会重写父类所有**非 final、非 private** 的方法。重写体分�
 
 **AOP 的典型产物**：`@Transactional`、`@Cacheable` 都由 AOP 实现。⚠️ 但我们项目**一个都没用**——Task11 的缓存是手写 `StringRedisTemplate` + 手动 `evictCache`，别说成"项目已经在用"。
 
-### 4.3 替身和真身是两个对象
+### 3.3 替身和真身是两个对象
 ```plain
 内存里：
   替身 UserTools$$SpringCGLIB$$0
@@ -66,7 +66,7 @@ this=com.example.demo.agent.UserTools$$SpringCGLIB$$0
 target=com.example.demo.agent.UserTools
 ```
 
-### 4.4 proceed 与 super 站在不同对象上
+### 3.4 proceed 与 super 站在不同对象上
 | 写法 | 执行的是谁的方法 | 用的是谁的字段 |
 | --- | --- | --- |
 | `pjp.proceed()` | **target 实例** | target 的字段 |
@@ -77,7 +77,7 @@ target=com.example.demo.agent.UserTools
 
 我们的 `UserTools` 无状态（只有 `final` 的 service、`FMT`、`logger`），所以看不出差别。
 
-### 4.5 通知类型
+### 3.5 通知类型
 | 注解 | 位置 | 能阻止目标方法执行吗 |
 | --- | --- | --- |
 | `@Around` | 前后都有 | **能**（不调 `proceed` 就不执行） |
@@ -96,7 +96,7 @@ proceed() 之后 = 结束后那一段（endTime、算条数、打日志）
 
 **纪律**：`proceed()` 只能调一次（调两次目标方法就执行两遍）；返回值必须原样 `return`（否则调用方拿到 null）。
 
-### 4.6 三个词：切面 / 切点 / 通知
+### 3.6 三个词：切面 / 切点 / 通知
 | 词 | 是什么 | 在我们项目里 |
 | --- | --- | --- |
 | **切面**（aspect） | 整个 `@Aspect` 类 | `ToolLogAspect` |
@@ -106,7 +106,7 @@ proceed() 之后 = 结束后那一段（endTime、算条数、打日志）
 
 一个切面 = 若干切点 + 若干通知。`@Around` 这个词本身是**通知类型**（前后都能插、能不调 `proceed`）；"圈定对象"的是括号里的切点表达式。
 
-### 4.7 `ProceedingJoinPoint pjp` 是"现场记录"，不是目标对象
+### 3.7 `ProceedingJoinPoint pjp` 是"现场记录"，不是目标对象
 它由 **Spring 的代理**在拦截的那一刻构造好、塞进方法参数，代表**这一次被拦下的调用**。调用方完全不知道有它。
 
 + `pjp.getSignature().getName()` → 方法名
@@ -115,7 +115,7 @@ proceed() 之后 = 结束后那一段（endTime、算条数、打日志）
 + `pjp.getThis()` → 替身
 + `pjp.proceed()` → 放行，执行 target 上的目标方法
 
-### 4.8 代理的代价：不是零成本
+### 3.8 代理的代价：不是零成本
 多一层调用，纳秒到微秒级开销；换来的是横切逻辑只写一份、新增工具自动获得。真实项目里接受它，是因为相对于一次查库（毫秒）或一次模型调用（秒），这点开销可以忽略——这是**权衡**，不是"没有成本"。
 
 ---

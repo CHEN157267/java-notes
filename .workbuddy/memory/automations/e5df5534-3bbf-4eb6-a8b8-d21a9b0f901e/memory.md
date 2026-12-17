@@ -130,6 +130,14 @@
 - ⚠️ 注意：本次提交把工作区记忆日志 `.workbuddy/memory/2026-11-25.md` 一并推到了**公开仓库**（create mode）。此前 09-18 也有运行日志误入仓库的先例。建议后续把 `.workbuddy/memory/` 加入 `.gitignore` 或让同步脚本排除该目录，避免私人记忆内容泄露到公开仓库。距上次同步仅 8 分钟，语雀侧无新增。
 - ⚠️ **事后回退（18:36）**：小陈反馈 Task13 笔记里新增的内容尚未准备好公开，要求撤回。已将 `SpringBoot的学习/stringboot/相关常识/Task13笔记.md` 回退到 `d885cb6` 版本（撤销 22 行新增大纲），提交 `7bc884a` 并推送成功。**注意：git 历史里仍留存 `5f9f3ac` 的原文**，若要彻底抹除需 rewrite history + force push（未经小陈同意未做）。另：目录名是「相关常识」不是「常见错误」，此前多次误读，git 传中文路径需用 Python subprocess 而非 Git Bash 直接传参。
 
+### 2026-12-16 22:42 (GMT+8)
+- 退出码：**3（推送失败）**
+- 语雀侧已成功：新增 11、更新 1、跳过 764、空壳 0、失败 5、非文档 0；索引刷新至 784 篇；本地 git commit 成功（`a9d7a32`，15 files changed, 1057 insertions, 7 deletions）。
+- 失败节点（非关键，与历史一致）：SpringBoot 的 `stringboot`、`注解`；prompt 的 `常见框架`；Python 的 `封装`；Java 的 `Map`。原因仍待排查。
+- **推送失败原因：本机代理 Clash (127.0.0.1:7897) 未开启**，git push 报 `Failed to connect to 127.0.0.1 port 7897`。
+- 处理：本次同步未完成推送。提醒用户打开 Clash（代理 127.0.0.1:7897）后重新运行脚本即可（本地 commit `a9d7a32` 已就绪，重跑会直接推送）。
+- ⚠️ 留意：本次 create mode 涉及 `SpringBoot的学习/stringboot/相关常识/` 下文件（11-25 该目录曾因 Task13 笔记内容未准备好被要求撤回）。推送成功后建议小陈确认新增内容是否适合公开。
+
 ## 退出码约定
 - 0 = 成功（可能无变更跳过提交）
 - 2 = 语雀登录态失效（需重扫 C:\Users\ASUS\.yuque\cookies.json）

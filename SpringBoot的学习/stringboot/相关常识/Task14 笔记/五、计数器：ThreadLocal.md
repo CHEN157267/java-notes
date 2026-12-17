@@ -1,11 +1,11 @@
 ---
-title: 五、计数器：ThreadLocal
+title: 四、计数器：ThreadLocal
 url: https://www.yuque.com/ehsuh/pggizs/pflk3hf9rahpa7pk
 doc_id: 295237690
-exported_at: 2026-12-16T22:42:30
+exported_at: 2026-12-17T16:21:09
 ---
 
-### 5.1 ThreadLocal 是什么
+### 4.1 ThreadLocal 是什么
 `java.lang.ThreadLocal` 是一个 **JDK 自带的类**，`new` 出来是普通对象——不是 Spring bean。
 
 **它自己不存值。** 值是存在**当前线程**内部的 Map 里，ThreadLocal 对象只是那把**钥匙（key）**。
@@ -18,10 +18,10 @@ COUNTER.set(3);   // 找到当前线程的 Map，用 COUNTER 当 key，存 3
 
 **为什么 **`**ThreadLocal**`** 的构造器不能直接传初始值**：`new ThreadLocal<>()` 只是造了一把"钥匙"；值存在**线程**里，造钥匙的时刻还不知道将来哪个线程会用（线程可能还没出生）。只能"延迟生成"：要么 `withInitial(...)`，要么继承 `ThreadLocal` 重写 `initialValue()`（Java 8 之前的老写法）。
 
-### 5.2 为什么必须 static
+### 4.2 为什么必须 static
 让**两个类**（切面和 Advisor）用**同一把钥匙**。如果不 static，各自 `new` 一把，开的是两扇门——切面往里存，Advisor 从另一个门读，永远是 0。
 
-### 5.3 为什么必须 remove
+### 4.3 为什么必须 remove
 Tomcat 用**线程池**，线程会被下一个请求复用：
 
 ```plain
@@ -31,7 +31,7 @@ Tomcat 用**线程池**，线程会被下一个请求复用：
 
 所以 `clear()`（内部 `remove()`）不是"清理垃圾"，是**退房时把房间恢复原样**。
 
-### 5.4 双计数
+### 4.4 双计数
 | 计数 | 什么时候 +1 | 用途 |
 | --- | --- | --- |
 | `attempts` | 每次进入切面就 +1（**含被拦的**） | 判断是否超限（刹车按踩了几脚算） |
@@ -46,7 +46,7 @@ Tomcat 用**线程池**，线程会被下一个请求复用：
 
 **计数器对象为什么不进 Spring 容器**：它没有依赖要注入，只是"一块状态 + 几个方法" → 自己 `new`（`private static final`）。判据：**有依赖要注入 → 进容器；没有依赖、只是一份状态 + 方法 → 自己 new**。
 
-### 5.5 超限时返回"结果"，不抛异常
+### 4.5 超限时返回"结果"，不抛异常
 C 方案：第 6 次起**根本不调 **`**proceed()**`，直接返回一条固定的"配额用尽"结果给模型：
 
 ```plain

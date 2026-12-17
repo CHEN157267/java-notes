@@ -1,18 +1,18 @@
 ---
-title: 七、HTTP 状态码 B 方案
+title: 六、HTTP 状态码 B 方案
 url: https://www.yuque.com/ehsuh/pggizs/wsyvo6g6qnlyktka
 doc_id: 295237802
-exported_at: 2026-12-16T22:42:32
+exported_at: 2026-12-17T16:21:10
 ---
 
-### 7.1 从"全 200"改成真状态码
+### 6.1 从"全 200"改成真状态码
 原来：所有 handler 都返回 HTTP 200，错误码放在 body 的 `code` 里。
 
 问题：前端 `if (resp.ok)` 会把 401/409 当成成功；网关按状态码统计错误率永远是 0%。
 
 **为什么改**：前端还没写，这是**唯一零成本改口的时机**。
 
-### 7.2 映射表
+### 6.2 映射表
 | 异常 | HTTP | body code |
 | --- | --- | --- |
 | `MethodArgumentNotValidException` | 400 | 400 |
@@ -26,7 +26,7 @@ exported_at: 2026-12-16T22:42:32
 | `Exception`（兜底） | 500 | 500 |
 
 
-### 7.3 为什么 BusinessException 不能用 @ResponseStatus
+### 6.3 为什么 BusinessException 不能用 @ResponseStatus
 **注解的参数在编译期就要定下来**（写进 class 文件的常量池），不能放运行时才有的值。`e.getCode()` 是运行时读的。
 
 改用 `ResponseEntity`——它不是一个注解，是**一个完整的响应对象**：
@@ -45,7 +45,7 @@ public ResponseEntity<Result<Void>> handleBusinessException(BusinessException e)
 
 `**status(int)**`** 只是把这个数字直接写进响应第一行**，不去 `HttpStatus` 里查表，也不校验（`status(999)` 也能发）。`HttpStatus.UNAUTHORIZED` 只是等价常量（`value() == 401`）。
 
-### 7.4 例外：Agent 接口保持 200
+### 6.4 例外：Agent 接口保持 200
 `/ai/chat` 不回真状态码，这是**有意为之**：
 
 | | CRUD 接口 | Agent 接口 |
@@ -58,7 +58,7 @@ public ResponseEntity<Result<Void>> handleBusinessException(BusinessException e)
 
 如果回 429，前 5 次查到的结果全部丢失。
 
-### 7.5 两个校验关：反序列化在前，`@Valid` 在后
+### 6.5 两个校验关：反序列化在前，`@Valid` 在后
 ```plain
 HTTP 请求体字节
    ↓ ① Jackson 反序列化成对象 —— 失败 → HttpMessageNotReadableException（400）
@@ -78,7 +78,7 @@ HTTP 请求体字节
 
 `**@PathVariable**`** 为什么不需要单独 handler**：路径里必须带 `{id}`，不带就直接匹配不到接口 → 404，压根进不了方法，**没有"路径参数缺失"这种异常**（和 `@RequestParam(required=true)` 不同）。
 
-### 7.6 三层码 + "HTTP 层说谎"
+### 6.6 三层码 + "HTTP 层说谎"
 | 层 | 给谁看 | 例子 |
 | --- | --- | --- |
 | **HTTP 状态码** | 网关 / 监控 / 浏览器 / `fetch` 的 `resp.ok` | 401 |
@@ -93,7 +93,7 @@ HTTP 请求体字节
 
 下游只看状态码、不看 body，所以状态码和 body 的 code 必须一致（Agent 那个接口的 200 是有意例外，见 7.4）。
 
-### 7.7 三个形参注解与请求体
+### 6.7 三个形参注解与请求体
 | 注解 | 从哪取 | 需要 body 吗 | 需要 Content-Type 吗 |
 | --- | --- | --- | --- |
 | `@RequestBody` | 请求体 | **要** | **要**（告诉服务端 body 是什么格式） |
