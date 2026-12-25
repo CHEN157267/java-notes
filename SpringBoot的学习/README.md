@@ -1,4 +1,4 @@
-# SpringBoot的学习（214 篇）
+# SpringBoot的学习（215 篇）
 
 > 本目录为语雀知识库「SpringBoot的学习」的自动同步内容。
 
@@ -135,6 +135,7 @@
 - [三、AOP：说明书、替身、真身](<SpringBoot的学习/stringboot/相关常识/Task14 笔记/四、AOP：说明书、替身、真身.md>)
 - [学习笔记 · Task14 自测题知识点总结](<SpringBoot的学习/stringboot/相关常识/Task14 笔记/学习笔记 · Task14 自测题知识点总结.md>)
 - [学习笔记 · Task14 自测题（工程加固）](<SpringBoot的学习/stringboot/相关常识/Task14 笔记/学习笔记 · Task14 自测题（工程加固）.md>)
+- [九、注解归属与边界修](<SpringBoot的学习/stringboot/相关常识/Task14笔记/九、注解归属与边界修.md>)
 - [Task6笔记](<SpringBoot的学习/stringboot/相关常识/Task6笔记.md>)
 - [@JsonProperty(WRITE_ONLY) 和 @JsonIgnore 用在密码字段上有什么区别？后者会引发什么故障？](<SpringBoot的学习/stringboot/相关常识/Task6笔记/@JsonProperty(WRITE_ONLY) 和 @JsonIgnore 用在密码字段上有什么区别？后者会引发什么故障？.md>)
 - [Supplier 是什么](<SpringBoot的学习/stringboot/相关常识/Task6笔记/Supplier 是什么.md>)

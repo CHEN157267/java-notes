@@ -2,7 +2,7 @@
 title: Task14笔记
 url: https://www.yuque.com/ehsuh/pggizs/pnxk6n0yo6mtdl4w
 doc_id: 294401974
-exported_at: 2026-12-17T16:21:06
+exported_at: 2026-12-25T15:41:12
 ---
 
 ## Task14 工程加固
@@ -39,6 +39,10 @@ exported_at: 2026-12-17T16:21:06
 | 12 | 坏 JSON / 空 body 走兜底 500 | `HttpMessageNotReadableException` 要单独 handler；反序列化在 `@Valid` 之前 |
 | 13 | 把 `@Aspect` 当成"造替身的工具" | 造替身是 Spring 代理（CGLIB/JDK）；`@Aspect` 只是切面说明书 |
 | 14 | 以为 AOP 零成本 / 以为项目用了 `@Transactional` | 多一层调用的开销是真实代价；本项目没加 `@Transactional`/`@Cacheable`，缓存是手写 Redis |
+| 15 | 把 system prompt 写成 `prompt("...").user(q)` | `prompt(String)` 是 user 的简写；system 要 `.prompt().system(...).user(q)` |
+| 16 | 想给 `getUserById` 加 `@Valid` / `@NotBlank` 偷懒 | 工具方法不走 Spring MVC，校验不触发；`@NotBlank` 也不认 `Long` |
+| 17 | 以为 `@Valid` 是按名字全局找字段 | 绑定的是传进来的**对象实例**；同名字段各校验各的 |
+| 18 | 说 clone 后"什么都不用配" | 还要 JDK/Maven、三个环境变量、MySQL(3307)/Redis(6379)；只有语料和向量库是自动的 |
 
 
 ---
